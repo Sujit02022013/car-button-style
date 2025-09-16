@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customizable Glowing Card</title>
+  <style>
+    /* 🌈 Theme Colors */
+    :root {
+      --glow-colors: conic-gradient(
+        from 180deg,
+        #ff00ff,
+        #00ffff,
+        #ffcc00,
+        #ff00ff
+      );
+      --button-border: #00ffff;
+      --button-glow: linear-gradient(
+        120deg,
+        rgba(0, 255, 255, 0.6),
+        rgba(255, 0, 255, 0.6),
+        rgba(255, 255, 0, 0.6)
+      );
+      --hover-bg: #00ffff;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #0d0d0d;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Card container */
+    .card {
+      position: relative;
+      width: 300px;
+      padding: 20px;
+      background: #1a1a1a;
+      border-radius: 16px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(0, 255, 200, 0.4);
+      overflow: hidden;
+    }
+
+    /* Glow behind the card */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: var(--glow-colors);
+      animation: rotate 6s linear infinite;
+      filter: blur(60px);
+      z-index: -1;
+    }
+
+    .card h2 {
+      margin-bottom: 15px;
+    }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      font-size: 16px;
+      color: #fff;
+      background: transparent;
+      border: 2px solid var(--button-border);
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    /* Glow effect on button */
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: var(--button-glow);
+      animation: move 4s linear infinite;
+      z-index: -1;
+    }
+
+    /* Hover effect */
+    .btn:hover {
+      color: #000;
+      background: var(--hover-bg);
+      box-shadow: 0 0 20px var(--hover-bg);
+    }
+
+    /* Animations */
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes move {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50%, 50%); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Glowing Card</h2>
+    <p>This card and button glow with customizable themes.</p>
+    <button class="btn">Click Me</button>
+  </div>
+</body>
+</html>

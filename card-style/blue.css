@@ -1,0 +1,4 @@
+--glow-colors: conic-gradient(from 180deg, #00f, #0ff, #00f);
+--button-border: #0ff;
+--button-glow: linear-gradient(120deg, rgba(0, 255, 255, 0.6), rgba(0, 0, 255, 0.6));
+--hover-bg: #0ff;

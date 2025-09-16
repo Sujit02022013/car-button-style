@@ -1,0 +1,101 @@
+/* styles.css */
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #0d0d0d;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Card container */
+    .card {
+      position: relative;
+      width: 300px;
+      padding: 20px;
+      background: #19191b;
+      border-radius: 16px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(0, 255, 200, 0.4);
+      overflow: hidden;
+    }
+
+    /* Glow behind the card */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(
+        from 180deg,
+        #ff00ff,
+        #00ffff,
+        #ffcc00,
+        #ff00ff
+      );
+      animation: rotate 6s linear infinite;
+      filter: blur(60px);
+      z-index: -1;
+    }
+
+    /* Title */
+    .card h2 {
+      margin-bottom: 15px;
+    }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 25px;
+      font-size: 16px;
+      color: #fff;
+      background: transparent;
+      border: 2px solid #00ffff;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    /* Glow effect on button */
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        120deg,
+        rgba(0, 255, 255, 0.6),
+        rgba(255, 0, 255, 0.6),
+        rgba(255, 255, 0, 0.6)
+      );
+      animation: move 4s linear infinite;
+      z-index: -1;
+    }
+
+    /* Hover effect */
+    .btn:hover {
+      color: #000;
+      background: #00ffff;
+      box-shadow: 0 0 20px #00ffff;
+    }
+
+    /* Animations */
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes move {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50%, 50%); }
+    }
+  
